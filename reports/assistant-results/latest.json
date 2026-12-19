@@ -1,9 +1,15 @@
 {
-  "NEXT_ACTION": "APACHE-SECURITY-CONFIG",
-  "STEP_ID": "KUZAI-MONITOR-01G-GOGIT-BOOTSTRAP",
-  "STEP_STATUS": "PASS",
-  "TESTS": "PASS",
-  "WORKTREE": "CLEAN",
+  "EXIT_CODE": 7,
+  "NEXT_ACTION": "REVIEW_DIAGNOSTIC",
+  "REPORT_ID": "20261219T183459012967Z-3da600588ac84dffa1cb9cc10ae1fbef",
+  "STEP_ID": "SELFTEST-FAIL",
+  "STEP_STATUS": "FAIL",
+  "evidence": [
+    {
+      "stream": "stderr",
+      "value": "SELFTEST=FAIL"
+    }
+  ],
   "project": "KUZAI-MONITOR",
-  "source_commit": "34eecb771fb72384f1e1f36a0a01325d3187e50f"
+  "source_commit": "c1f0e503b570cb56fd81d50691516fcfa7261f69"
 }
