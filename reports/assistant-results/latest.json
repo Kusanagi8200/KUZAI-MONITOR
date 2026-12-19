@@ -1,13 +1,17 @@
 {
-  "EXIT_CODE": 7,
+  "EXIT_CODE": 0,
   "NEXT_ACTION": "REVIEW_DIAGNOSTIC",
-  "REPORT_ID": "20261219T183459012967Z-3da600588ac84dffa1cb9cc10ae1fbef",
-  "STEP_ID": "SELFTEST-FAIL",
-  "STEP_STATUS": "FAIL",
+  "REPORT_ID": "20261219T183608068483Z-2ac35b223ff348b282db7726dfbe8670",
+  "STEP_ID": "LLM-LIMIT",
+  "STEP_STATUS": "PASS",
   "evidence": [
     {
-      "stream": "stderr",
-      "value": "SELFTEST=FAIL"
+      "stream": "stdout",
+      "value": "LIMIT_CANDIDATE=768"
+    },
+    {
+      "stream": "stdout",
+      "value": "LIMIT_SCAN=PASS"
     }
   ],
   "project": "KUZAI-MONITOR",

@@ -1,0 +1,19 @@
+{
+  "EXIT_CODE": 0,
+  "NEXT_ACTION": "REVIEW_DIAGNOSTIC",
+  "REPORT_ID": "20261219T183608068483Z-2ac35b223ff348b282db7726dfbe8670",
+  "STEP_ID": "LLM-LIMIT",
+  "STEP_STATUS": "PASS",
+  "evidence": [
+    {
+      "stream": "stdout",
+      "value": "LIMIT_CANDIDATE=768"
+    },
+    {
+      "stream": "stdout",
+      "value": "LIMIT_SCAN=PASS"
+    }
+  ],
+  "project": "KUZAI-MONITOR",
+  "source_commit": "c1f0e503b570cb56fd81d50691516fcfa7261f69"
+}
