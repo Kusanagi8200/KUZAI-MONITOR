@@ -50,9 +50,6 @@ Project documentation initialized. Runtime telemetry availability remains unveri
 
 Related project: [KUZAI-CHAT](https://github.com/Kusanagi8200/KUZAI-CHAT).
 
-## Documentation convention
-
-All active project documentation must end with the canonical THE KUZ NETWORK signature shown below. Historical backups and immutable evidence are excluded from retroactive edits.
 
 ---
 
