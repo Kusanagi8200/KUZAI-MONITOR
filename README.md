@@ -6,50 +6,47 @@ KUZAI MONITOR - KUZAI CHAT / LIVE TELEMETRY
 
 ## Objective
 
-A standalone, self-hosted PHP dashboard for KUZAI-CHAT and local LLM infrastructure, focused on real-time token generation and inference performance without issuing additional inference requests.
+Standalone self-hosted PHP dashboard for local LLM infrastructure. Monitoring is independent of KUZAI-CHAT and does not issue additional inference requests during normal operation.
 
-## Planned telemetry
+## Implemented features
 
-- Input, output and cumulative tokens from authoritative engine telemetry.
-- Live generation throughput, prompt processing throughput, time to first token and request latency where measurable.
-- Active requests, context usage, KV cache and request outcomes where supported.
-- GPU utilization, VRAM, temperature, power and clocks.
-- CPU, RAM, swap, storage, network and service health.
-- Historical metrics and performance charts.
-- Explicit unavailable states for unsupported metrics; no fabricated measurements.
+- Live decode rate sampled from llama.cpp native metrics, with a single-slot token/s estimate, active mean and peak.
+- One-hour rolling chart held in browser memory; refresh clears history.
+- Native lifetime prompt and generated token counters, historical throughput, cumulative processing times, active and queued requests.
+- NVIDIA GPU utilization, VRAM, temperature, power and graphics clock.
+- Linux CPU, load, RAM, swap, disk, uptime and per-interface network rates.
+- Explicit unavailable and stale states.
+- PHP JSON endpoint and responsive dashboard with approximately one-second polling.
 
-## Architecture
+## Measurement validation
 
-PHP, HTML, CSS and JavaScript; local llama.cpp telemetry, Linux system counters and NVIDIA telemetry; SQLite history outside the public document root. Initial target: FHC2. Initial refresh target: one second, subject to overhead testing.
+Native completion streaming with per-token timings was used in authorized validation tests. A simultaneous comparison of native token progress and decode-counter deltas over 30 samples showed 0.30% mean relative error and 3.24% maximum error. The decode rate is a proxy, not an exact token counter; the single-slot estimate cannot establish the generation phase with certainty and is not validated for concurrent slots. Native cumulative counters may remain unchanged during generation. The dashboard was visually validated during active generation at approximately 30 tok/s.
 
-## Operational constraints
+## Architecture and operations
 
-- Local processing and authorized access only.
-- No prompt or response content retained in monitoring history.
-- No secrets or private infrastructure data in public reports.
-- Read-only discovery before changes; timestamped backups and SHA-256 verification before modifying existing configuration.
-- No inference service restart or production deployment without authorization.
-- GOGIT reports with STEP_ID, STEP_STATUS, NEXT_ACTION, tests and Git status.
-- DEV-FLOW START and FINAL tracking to be implemented.
+PHP, HTML, CSS and JavaScript; local llama.cpp metrics, Linux counters and NVIDIA telemetry. Apache restricts access to the authorized local network and denies direct access to internal repository files. No monitoring-specific changes to KUZAI-CHAT are required. The application is served directly from its local Git checkout. SQLite persistence outside the public root is planned, not implemented.
 
-## Development roadmap
+Timestamped backups and SHA-256 verification precede local changes. Keep backup umask 077 isolated in a subshell; use umask 022 for web application Git synchronization. Verify PHP syntax, www-data readability and HTTP endpoints. An HTTP 500 caused by index.php mode 600 after a pull was corrected by restoring mode 644.
 
-- [ ] STEP 01 — Environment and repository preflight
-- [ ] STEP 02 — llama.cpp telemetry capability validation
-- [ ] STEP 03 — System and GPU collectors
-- [ ] STEP 04 — PHP metrics API
-- [ ] STEP 05 — Real-time dashboard
-- [ ] STEP 06 — SQLite history
-- [ ] STEP 07 — KUZAI-CHAT integration
-- [ ] STEP 08 — Functional, security and overhead tests
-- [ ] STEP 09 — Documentation, GitHub CI and GOGIT validation
+GOGIT uses a dedicated reporting branch; bootstrap and intentional diagnostic failure publication were validated. Diagnostic coverage remains incomplete. No DEV-FLOW or social publication workflow is required.
 
-## Status
+## Development status — 2026-12-19
 
-Project documentation initialized. Runtime telemetry availability remains unverified. Implementation has not started.
+- [x] STEP 01 — Environment, repository and GOGIT bootstrap
+- [x] STEP 02 — Apache access configuration
+- [x] STEP 03 — Native llama.cpp metrics activation
+- [x] STEP 04 — LLM, system and GPU collectors
+- [x] STEP 05 — PHP API and dashboard
+- [x] STEP 06 — Generation limit investigation and GOGIT failure transport validation
+- [x] STEP 07 — Independent live decode-rate measurement validation
+- [x] STEP 08 — Live rate integration
+- [x] STEP 09 — One-hour chart, typography and visual validation
+- [ ] STEP 10 — KUZ Network branding: official source identified and local integration procedure supplied; execution, visual validation and Git publication not confirmed
+- [ ] Persistent SQLite history, complete GOGIT coverage, full-hour chart validation, security and overhead tests
 
-Related project: [KUZAI-CHAT](https://github.com/Kusanagi8200/KUZAI-CHAT).
+STEP 09 baseline: commit `28d4a999942232228260abf2d0728c4fd66dc563`. Project paused during STEP 10. Branding must be verified before committing local changes. Anta font offline integration remains pending.
 
+Related projects: [KUZAI-CHAT](https://github.com/Kusanagi8200/KUZAI-CHAT) and [KUZAI.ORG-VS2](https://github.com/Kusanagi8200/KUZAI.ORG-VS2).
 
 ---
 
