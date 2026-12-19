@@ -49,3 +49,11 @@ PHP, HTML, CSS and JavaScript; local llama.cpp telemetry, Linux system counters 
 Project documentation initialized. Runtime telemetry availability remains unverified. Implementation has not started.
 
 Related project: [KUZAI-CHAT](https://github.com/Kusanagi8200/KUZAI-CHAT).
+
+## Documentation convention
+
+All active project documentation must end with the canonical THE KUZ NETWORK signature shown below. Historical backups and immutable evidence are excluded from retroactive edits.
+
+---
+
+##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**
