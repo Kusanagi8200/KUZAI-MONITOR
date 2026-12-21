@@ -50,4 +50,12 @@ Related projects: [KUZAI-CHAT](https://github.com/Kusanagi8200/KUZAI-CHAT) and [
 
 ---
 
+<picture>
+ <source media="(prefers-color-scheme: dark)" srcset="https://github.com/Kusanagi8200/KUZAI-MONITOR/blob/main/KUZAI-MONITOR.png">
+ <source media="(prefers-color-scheme: light)" srcset="https://github.com/Kusanagi8200/KUZAI-MONITOR/blob/main/KUZAI-MONITOR.png">
+ <img alt="" src="">
+</picture> 
+
+---
+
 ##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**
