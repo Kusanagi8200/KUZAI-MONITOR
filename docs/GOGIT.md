@@ -1,10 +1,10 @@
-# GOGIT
+# **`GOGIT`**
 
 Run on FHC2 from the local KUZAI-MONITOR checkout. Bootstrap preview: `python3 -B tools/gogit.py`. Explicit bootstrap publication: `python3 -B tools/gogit.py --publish`.
 
 Reports are published on `ops/gogit-kuzai-monitor`, under `reports/assistant-results/latest.json` and immutable history entries. The bootstrap implementation validates the clean synchronized checkout, runs tests and verifies a SHA-256 Git bundle before publication.
 
-## Diagnostic transport
+## **`Diagnostic transport`**
 
 - `python3 -B tools/gogit_transport.py SELFTEST-PASS`
 - `python3 -B tools/gogit_transport.py SELFTEST-FAIL` (intentional exit code 7)
@@ -18,5 +18,9 @@ GOGIT means review the latest report, including STEP_ID, STEP_STATUS, NEXT_ACTIO
 Keep restrictive backup umask settings isolated from web application Git synchronization.
 
 ---
+
+#### **`CROSS-PROJECT EVIDENCE`**
+
+The standalone reporting branch remains independent. Live agent MONITOR telemetry is evidenced by [KUZAI-AGENTS STEP 10E](https://github.com/Kusanagi8200/KUZAI-AGENTS/blob/main/reports/assistant-results/history/KUZAI-AGENTS-10E-CROSS-PROFILE-RUNTIME-001.json) and [STEP 12-03E](https://github.com/Kusanagi8200/KUZAI-AGENTS/blob/main/reports/assistant-results/history/KUZAI-AGENTS-12-03E-INTEGRATION-001.json); do not replace the standalone latest report with an unrelated agent report.
 
 ##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**
