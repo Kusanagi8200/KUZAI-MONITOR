@@ -1,24 +1,61 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2026-12-23T18:09:43Z
-SOURCE_COMMIT=645d02224e83be8aa13905db8c51a0f9f6f19bc2
+TIMESTAMP_UTC=2026-12-23T18:12:34Z
+SOURCE_COMMIT=dc509993c1bdf380d1eff0f11d2ddf586ae638a6
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=KUZAI-TRAIN-05K-09D-07G-PERMANENT-LIVE-DEPLOYMENT
-BACKUP_PATH=/root/KUZAI-MONITOR-backups/20261223T180937Z-09D-07G-6Q5xgU
-DEPLOYMENT_COMMIT=645d02224e83be8aa13905db8c51a0f9f6f19bc2
-BACKUP_INTEGRITY=PASS
+STEP_ID=KUZAI-TRAIN-05K-09D-08A-SIMULATION-PREFLIGHT
+=== RUNTIME ===
+Python 3.12.3
+PHP 8.3.6 (cli) (built: Sep  2 2026 12:56:02) (NTS)
+Copyright (c) The PHP Group
+Zend Engine v4.3.6, Copyright (c) Zend Technologies
+    with Zend OPcache v8.3.6, Copyright (c), by Zend Technologies
+v18.19.1
+=== SERVICES ===
+active
+active
+active
+active
+active
+=== PHP TRAINING TELEMETRY ===
+{
+  "available": true,
+  "age_seconds": 3,
+  "generated_unix": 1798049551,
+  "run_id": "v62-margin-001",
+  "state": "HISTORICAL",
+  "live": false,
+  "training_authority": false,
+  "optimizer_steps": 136,
+  "exposure_tokens": 1181302,
+  "max_optimizer_steps": 145,
+  "max_exposure_tokens": 1181664,
+  "step_budget_percent": null,
+  "token_budget_percent": null,
+  "elapsed_seconds": null,
+  "train_loss": 3.9364792891048825,
+  "learning_rate": 0.00027212201163045216,
+  "preclip_gradient_norm": 1.6247828006744385,
+  "validation_loss": 4.030447406922116,
+  "tokens_per_second": null,
+  "steps_per_second": null,
+  "seconds_per_step": null,
+  "eta_seconds": null
+}
+=== SNAPSHOT PERMISSIONS ===
+/var/lib/kuzai-train-export root:root 755
+/var/lib/kuzai-train-export/snapshot.json root:root 644
+=== SIMULATION PATH ===
+SIMULATION_PATH_FREE=1
+=== APACHE DOCUMENT ROOT ===
+/      ext4
 SOURCE_INTEGRITY=PASS
-REGRESSION_TESTS=PASS
-HTTP_PERMANENT_LIVE=PASS
-LIVE_ALWAYS_OPEN=1
-EXCLUSIVE_PANELS=6
-HD_CHARTS_PRESERVED=1
-REMOTE_SYNC=PASS
-PRODUCTION_DEPLOYMENT=1
+PRODUCTION_MODIFIED=0
+SIMULATION_STARTED=0
 TRAINING_STARTED=0
 BLIND_ACCESS=0
 V87_STARTED=0
 STEP_STATUS=PASS
-NEXT_ACTION=QUALIFY_DEPLOYED_RUNTIME
+NEXT_ACTION=BUILD_ISOLATED_SIMULATOR
