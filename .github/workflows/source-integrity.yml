@@ -10,4 +10,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 --version && php --version && git --version
-      - run: python3 -B -m unittest discover -s tests -p test_verify_sources.py -v
+      - run: python3 -B -m unittest discover -s tests -v
