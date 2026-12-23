@@ -28,8 +28,9 @@ def report():
     require(not git(ROOT, "status", "--porcelain"), "WORKTREE_DIRTY")
     head = git(ROOT, "rev-parse", "HEAD")
     require(head == remote_head(ROOT, "main"), "MAIN_OUT_OF_SYNC")
+    subprocess.run(["python3", "-B", str(ROOT / "tools/verify_sources.py")], check=True, timeout=120)
     subprocess.run(["python3", "-B", "-m", "unittest", "discover", "-s", str(ROOT / "tests")], check=True, timeout=60)
-    return {"project": "KUZAI-MONITOR", "STEP_ID": "KUZAI-MONITOR-01G-GOGIT-BOOTSTRAP", "STEP_STATUS": "PASS", "NEXT_ACTION": "APACHE-SECURITY-CONFIG", "WORKTREE": "CLEAN", "TESTS": "PASS", "source_commit": head}
+    return {"project": "KUZAI-MONITOR", "STEP_ID": "KUZAI-MONITOR-09D-05-SOURCE-GUARD", "STEP_STATUS": "PASS", "NEXT_ACTION": "REVIEW_MONITOR_UI", "WORKTREE": "CLEAN", "TESTS": "PASS", "SOURCE_INTEGRITY": "PASS", "source_commit": head}
 
 def publish(data):
     require(data == report(), "REPORT_MISMATCH")
