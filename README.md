@@ -64,4 +64,8 @@ Related projects: [KUZAI-CHAT](https://github.com/Kusanagi8200/KUZAI-CHAT) and [
 
 The separately versioned KUZAI-AGENTS PHP overlay, SQLite telemetry and named-tool exporter were validated on FHC2 in [STEP 10E](https://github.com/Kusanagi8200/KUZAI-AGENTS/blob/main/reports/assistant-results/history/KUZAI-AGENTS-10E-CROSS-PROFILE-RUNTIME-001.json); STEP 12 technical gate integration passed ([GOGIT](https://github.com/Kusanagi8200/KUZAI-AGENTS/blob/main/reports/assistant-results/history/KUZAI-AGENTS-12-03E-INTEGRATION-001.json)). That evidence does not establish that the standalone KUZAI-MONITOR main checkout contains the deployed overlay, nor that graphical deployment, standalone persistent history or full automated publication are qualified. No new runtime or repository reconciliation performed. [Network procedure](MAJ-THEKUZNETWORK.md).
 
+#### **`TRAINING TELEMETRY - 2026-12-23`**
+
+KUZAI-TRAIN STEP 05K installation on FHC2 is closed with reservations. Read-only exporter, agent tool transport and PHP integration are qualified; historical display is not proof of live training. Dynamic graphs and exact LLM answer conformity remain unqualified. Next-run binding is mandatory. This deployment evidence does not establish standalone repository reconciliation. See [KUZAI-TRAIN](https://github.com/Kusanagi8200/KUZAI-TRAIN#readme).
+
 ##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**
