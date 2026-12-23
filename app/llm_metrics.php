@@ -1,6 +1,25 @@
 <?php
 declare(strict_types=1);
 
+function collectActiveModel(): ?string
+{
+    $curl = curl_init('http://127.0.0.1:8080/v1/models');
+    curl_setopt_array($curl, [
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_CONNECTTIMEOUT_MS => 300,
+        CURLOPT_TIMEOUT_MS => 800,
+        CURLOPT_FOLLOWLOCATION => false,
+        CURLOPT_PROXY => '',
+    ]);
+    $body = curl_exec($curl);
+    $status = curl_getinfo($curl, CURLINFO_RESPONSE_CODE);
+    curl_close($curl);
+    if (!is_string($body) || $status !== 200) return null;
+    $data = json_decode($body, true);
+    $id = $data['data'][0]['id'] ?? null;
+    return is_string($id) && strlen($id) <= 256 ? $id : null;
+}
+
 function collectLlmMetrics(): array
 {
     $allowed = [
@@ -35,5 +54,5 @@ function collectLlmMetrics(): array
             }
         }
     }
-    return ['available' => !in_array(null, $metrics, true), 'metrics' => $metrics];
+    return ['available' => !in_array(null, $metrics, true), 'metrics' => $metrics, 'model' => collectActiveModel()];
 }
