@@ -1,149 +1,17 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2026-12-23T17:53:25Z
-SOURCE_COMMIT=1c7179ffcab5c11d6f0b6a5ef4d739142efcfbd3
+TIMESTAMP_UTC=2026-12-23T17:56:21Z
+SOURCE_COMMIT=45d34e7383cf71848fd0c1422fbf6bd340c27fb9
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=KUZAI-TRAIN-05K-09D-04C-GUARD-QUALIFICATION
-BACKUP_PATH=/root/KUZAI-MONITOR-backups/20261223T175126Z-09D-04C-WOZ3Vk
+STEP_ID=KUZAI-TRAIN-05K-09D-05-GOGIT-GUARD
+BACKUP_PATH=/root/KUZAI-MONITOR-backups/20261223T175617Z-09D-05-pprLVp
 BACKUP_INTEGRITY=PASS
-SOURCE_COMMIT=1c7179ffcab5c11d6f0b6a5ef4d739142efcfbd3
-test_ignored_php (test_verify_sources.IntegrityTests.test_ignored_php) ... astuce: Utilisation de 'master' comme nom de la branche initiale. Le nom de la branche
-astuce: par défaut peut changer. Pour configurer le nom de la branche initiale
-astuce: pour tous les nouveaux dépôts, et supprimer cet avertissement, lancez :
-astuce:
-astuce: 	git config --global init.defaultBranch <nom>
-astuce:
-astuce: Les noms les plus utilisés à la place de 'master' sont 'main', 'trunk' et
-astuce: 'development'. La branche nouvellement créée peut être rénommée avec :
-astuce:
-astuce: 	git branch -m <nom>
-Dépôt Git vide initialisé dans /tmp/tmpjokkirxe/remote.git/
-ok
-test_invalid_php (test_verify_sources.IntegrityTests.test_invalid_php) ... astuce: Utilisation de 'master' comme nom de la branche initiale. Le nom de la branche
-astuce: par défaut peut changer. Pour configurer le nom de la branche initiale
-astuce: pour tous les nouveaux dépôts, et supprimer cet avertissement, lancez :
-astuce:
-astuce: 	git config --global init.defaultBranch <nom>
-astuce:
-astuce: Les noms les plus utilisés à la place de 'master' sont 'main', 'trunk' et
-astuce: 'development'. La branche nouvellement créée peut être rénommée avec :
-astuce:
-astuce: 	git branch -m <nom>
-Dépôt Git vide initialisé dans /tmp/tmpws2l1a95/remote.git/
-No syntax errors detected in /tmp/tmpws2l1a95/checkout/app/agent_metrics.php
-SOURCE_MATCH=app/agent_metrics.php:PASS
-SHA256=939991e874bf2bb8e22c379223273cd2b91f7369aa86836ecb43046569de591a
-No syntax errors detected in /tmp/tmpws2l1a95/checkout/app/llm_metrics.php
-SOURCE_MATCH=app/llm_metrics.php:PASS
-SHA256=939991e874bf2bb8e22c379223273cd2b91f7369aa86836ecb43046569de591a
-No syntax errors detected in /tmp/tmpws2l1a95/checkout/app/system_metrics.php
-SOURCE_MATCH=app/system_metrics.php:PASS
-SHA256=939991e874bf2bb8e22c379223273cd2b91f7369aa86836ecb43046569de591a
-No syntax errors detected in /tmp/tmpws2l1a95/checkout/app/training_metrics.php
-SOURCE_MATCH=app/training_metrics.php:PASS
-SHA256=939991e874bf2bb8e22c379223273cd2b91f7369aa86836ecb43046569de591a
-PHP Parse error:  Unclosed '(' in /tmp/tmpws2l1a95/checkout/index.php on line 1
-Errors parsing /tmp/tmpws2l1a95/checkout/index.php
-ok
-test_missing (test_verify_sources.IntegrityTests.test_missing) ... astuce: Utilisation de 'master' comme nom de la branche initiale. Le nom de la branche
-astuce: par défaut peut changer. Pour configurer le nom de la branche initiale
-astuce: pour tous les nouveaux dépôts, et supprimer cet avertissement, lancez :
-astuce:
-astuce: 	git config --global init.defaultBranch <nom>
-astuce:
-astuce: Les noms les plus utilisés à la place de 'master' sont 'main', 'trunk' et
-astuce: 'development'. La branche nouvellement créée peut être rénommée avec :
-astuce:
-astuce: 	git branch -m <nom>
-Dépôt Git vide initialisé dans /tmp/tmpeaz28f2k/remote.git/
-ok
-test_modified (test_verify_sources.IntegrityTests.test_modified) ... astuce: Utilisation de 'master' comme nom de la branche initiale. Le nom de la branche
-astuce: par défaut peut changer. Pour configurer le nom de la branche initiale
-astuce: pour tous les nouveaux dépôts, et supprimer cet avertissement, lancez :
-astuce:
-astuce: 	git config --global init.defaultBranch <nom>
-astuce:
-astuce: Les noms les plus utilisés à la place de 'master' sont 'main', 'trunk' et
-astuce: 'development'. La branche nouvellement créée peut être rénommée avec :
-astuce:
-astuce: 	git branch -m <nom>
-Dépôt Git vide initialisé dans /tmp/tmpkwj08bxz/remote.git/
-ok
-test_remote_divergence (test_verify_sources.IntegrityTests.test_remote_divergence) ... astuce: Utilisation de 'master' comme nom de la branche initiale. Le nom de la branche
-astuce: par défaut peut changer. Pour configurer le nom de la branche initiale
-astuce: pour tous les nouveaux dépôts, et supprimer cet avertissement, lancez :
-astuce:
-astuce: 	git config --global init.defaultBranch <nom>
-astuce:
-astuce: Les noms les plus utilisés à la place de 'master' sont 'main', 'trunk' et
-astuce: 'development'. La branche nouvellement créée peut être rénommée avec :
-astuce:
-astuce: 	git branch -m <nom>
-Dépôt Git vide initialisé dans /tmp/tmppewygv52/remote.git/
-ok
-test_symlink (test_verify_sources.IntegrityTests.test_symlink) ... astuce: Utilisation de 'master' comme nom de la branche initiale. Le nom de la branche
-astuce: par défaut peut changer. Pour configurer le nom de la branche initiale
-astuce: pour tous les nouveaux dépôts, et supprimer cet avertissement, lancez :
-astuce:
-astuce: 	git config --global init.defaultBranch <nom>
-astuce:
-astuce: Les noms les plus utilisés à la place de 'master' sont 'main', 'trunk' et
-astuce: 'development'. La branche nouvellement créée peut être rénommée avec :
-astuce:
-astuce: 	git branch -m <nom>
-Dépôt Git vide initialisé dans /tmp/tmpfo_gv9lf/remote.git/
-ok
-test_valid (test_verify_sources.IntegrityTests.test_valid) ... astuce: Utilisation de 'master' comme nom de la branche initiale. Le nom de la branche
-astuce: par défaut peut changer. Pour configurer le nom de la branche initiale
-astuce: pour tous les nouveaux dépôts, et supprimer cet avertissement, lancez :
-astuce:
-astuce: 	git config --global init.defaultBranch <nom>
-astuce:
-astuce: Les noms les plus utilisés à la place de 'master' sont 'main', 'trunk' et
-astuce: 'development'. La branche nouvellement créée peut être rénommée avec :
-astuce:
-astuce: 	git branch -m <nom>
-Dépôt Git vide initialisé dans /tmp/tmpq831bgl2/remote.git/
-No syntax errors detected in /tmp/tmpq831bgl2/checkout/app/agent_metrics.php
-SOURCE_MATCH=app/agent_metrics.php:PASS
-SHA256=939991e874bf2bb8e22c379223273cd2b91f7369aa86836ecb43046569de591a
-No syntax errors detected in /tmp/tmpq831bgl2/checkout/app/llm_metrics.php
-SOURCE_MATCH=app/llm_metrics.php:PASS
-SHA256=939991e874bf2bb8e22c379223273cd2b91f7369aa86836ecb43046569de591a
-No syntax errors detected in /tmp/tmpq831bgl2/checkout/app/system_metrics.php
-SOURCE_MATCH=app/system_metrics.php:PASS
-SHA256=939991e874bf2bb8e22c379223273cd2b91f7369aa86836ecb43046569de591a
-No syntax errors detected in /tmp/tmpq831bgl2/checkout/app/training_metrics.php
-SOURCE_MATCH=app/training_metrics.php:PASS
-SHA256=939991e874bf2bb8e22c379223273cd2b91f7369aa86836ecb43046569de591a
-No syntax errors detected in /tmp/tmpq831bgl2/checkout/index.php
-SOURCE_MATCH=index.php:PASS
-SHA256=939991e874bf2bb8e22c379223273cd2b91f7369aa86836ecb43046569de591a
-ok
-
-----------------------------------------------------------------------
-Ran 7 tests in 0.587s
-
-OK
-REGRESSION_TESTS=PASS
-No syntax errors detected in /var/www/html/KUZAI-MONITOR/app/agent_metrics.php
-SOURCE_MATCH=app/agent_metrics.php:PASS
-SHA256=d8d04b9c13ca1b23637f4da90d6b840b8319a876abd8460034b4865d3f95fe61
-No syntax errors detected in /var/www/html/KUZAI-MONITOR/app/llm_metrics.php
-SOURCE_MATCH=app/llm_metrics.php:PASS
-SHA256=6675d8f799435c81b78075f0651818864866bc0297a3bb17dce647e66e07d762
-No syntax errors detected in /var/www/html/KUZAI-MONITOR/app/system_metrics.php
-SOURCE_MATCH=app/system_metrics.php:PASS
-SHA256=cbd71599146e10747f9a3efc4b9b7b6423e3c2150013154e7f54d400920882c2
-No syntax errors detected in /var/www/html/KUZAI-MONITOR/app/training_metrics.php
-SOURCE_MATCH=app/training_metrics.php:PASS
-SHA256=5322e67b09672756514f8aeb1113e27ad2457e1697492f6157b4816da1e2ba55
-No syntax errors detected in /var/www/html/KUZAI-MONITOR/index.php
-SOURCE_MATCH=index.php:PASS
-SHA256=e4ebc501501ff0cef3804b53d318e18f5fa97915eee2c18c74ec12a0c6ed4223
+SOURCE_COMMIT=45d34e7383cf71848fd0c1422fbf6bd340c27fb9
+GOGIT_GUARD=PASS
 SOURCE_INTEGRITY=PASS
+REGRESSION_TESTS=PASS
 MONITOR_HTTP=PASS
 REMOTE_SYNC=PASS
 PRODUCTION_PHP_MODIFIED=0
@@ -151,14 +19,4 @@ TRAINING_STARTED=0
 BLIND_ACCESS=0
 V87_STARTED=0
 STEP_STATUS=PASS
-NEXT_ACTION=INTEGRATE_GOGIT_DEPLOYMENT_GUARD
-
-
-##### SECTION RESULTS FOR ASSISTANT ######
-RECOVERY_STEP_ID=KUZAI-TRAIN-05K-09D-04E-GOGIT-LITE-FIX
-RECOVERY_BACKUP_PATH=/root/KUZAI-MONITOR-backups/20261223T175324Z-09D-04E-Fya2LB
-RECOVERY_BACKUP_INTEGRITY=PASS
-GOGIT_LITE_SYNTAX=PASS
-NORMALIZATION_TEST=PASS
-ORIGINAL_REPORT_INTEGRITY=PASS
-RECOVERY_STATUS=PASS
+NEXT_ACTION=IMPLEMENT_MONITOR_ACCORDION
