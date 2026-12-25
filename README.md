@@ -1,4 +1,3 @@
-
 #### **`KUZAI MONITOR - KUZAI CHAT / AGENTS -  LIVE TELEMETRY`**
 
 ![Backend](https://img.shields.io/badge/Backend-Extensa%20v0.8.2-555555?style=flat-square)
@@ -16,6 +15,9 @@
 
 Standalone self-hosted PHP dashboard for local LLM infrastructure. Monitoring is independent of KUZAI-CHAT and does not issue additional inference requests during normal operation.
 
+
+---
+
 #### **`IMPLEMENTED FEATURES`**
 
 - Observed processed tokens per second from native Extensa cumulative counters.
@@ -28,9 +30,15 @@ Standalone self-hosted PHP dashboard for local LLM infrastructure. Monitoring is
 - Explicit unavailable and stale states.
 - PHP JSON endpoint and responsive dashboard with approximately one-second polling.
 
+
+---
+
 #### **`MEASUREMENT`**
 
 Observed throughput is derived from cumulative engine counters, not isolated decode speed. The historical decode/s chart label remains pending correction.
+
+
+---
 
 #### **`ARCHITECTURE AND OPERATIONS`**
 
@@ -39,6 +47,9 @@ PHP, HTML, CSS and JavaScript; native Extensa JSON metrics, Linux counters and N
 Timestamped backups and SHA-256 verification precede local changes. Keep backup umask 077 isolated in a subshell; use umask 022 for web application Git synchronization. Verify PHP syntax, www-data readability and HTTP endpoints. An HTTP 500 caused by index.php mode 600 after a pull was corrected by restoring mode 644.
 
 GOGIT uses a dedicated reporting branch; bootstrap and intentional diagnostic failure publication were validated. Diagnostic coverage remains incomplete. No DEV-FLOW or social publication workflow is required.
+
+
+---
 
 #### **`HISTORICAL DEVELOPMENT RECORD - 2026-12-22`**
 
@@ -65,6 +76,9 @@ Related projects: [KUZAI-CHAT](https://github.com/Kusanagi8200/KUZAI-CHAT) and [
 #### **`AGENT TELEMETRY - VERIFIED INTEGRATION SCOPE`**
 
 The separately versioned KUZAI-AGENTS PHP overlay, SQLite telemetry and named-tool exporter were validated on FHC2 in [STEP 10E](https://github.com/Kusanagi8200/KUZAI-AGENTS/blob/main/reports/assistant-results/history/KUZAI-AGENTS-10E-CROSS-PROFILE-RUNTIME-001.json); STEP 12 technical gate integration passed ([GOGIT](https://github.com/Kusanagi8200/KUZAI-AGENTS/blob/main/reports/assistant-results/history/KUZAI-AGENTS-12-03E-INTEGRATION-001.json)). That evidence does not establish that the standalone KUZAI-MONITOR main checkout contains the deployed overlay, nor that graphical deployment, standalone persistent history or full automated publication are qualified. No new runtime or repository reconciliation performed. [Network procedure](MAJ-THEKUZNETWORK.md).
+
+
+---
 
 #### **`TRAINING TELEMETRY - 2026-12-23`**
 
