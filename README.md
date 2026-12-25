@@ -12,11 +12,11 @@
 ![KUZAI-MONITOR - Extensa Qwen4 live telemetry](KUZ-MONITOR2.png)
 
 ---
-## **`Objective`**
+#### **`Objective`**
 
 Standalone self-hosted PHP dashboard for local LLM infrastructure. Monitoring is independent of KUZAI-CHAT and does not issue additional inference requests during normal operation.
 
-## **`Implemented features`**
+#### **`Implemented features`**
 
 - Observed processed tokens per second from native Extensa cumulative counters.
 - CUDA health, expert cache, DFlash2 and radix prefix cache telemetry.
@@ -28,11 +28,11 @@ Standalone self-hosted PHP dashboard for local LLM infrastructure. Monitoring is
 - Explicit unavailable and stale states.
 - PHP JSON endpoint and responsive dashboard with approximately one-second polling.
 
-## **`Measurement`**
+#### **`Measurement`**
 
 Observed throughput is derived from cumulative engine counters, not isolated decode speed. The historical decode/s chart label remains pending correction.
 
-## **`Architecture and operations`**
+#### **`Architecture and operations`**
 
 PHP, HTML, CSS and JavaScript; native Extensa JSON metrics, Linux counters and NVIDIA telemetry. Apache restricts access to the authorized local network and denies direct access to internal repository files. No monitoring-specific changes to KUZAI-CHAT are required. The application is served directly from its local Git checkout. SQLite persistence outside the public root is planned, not implemented.
 
@@ -40,7 +40,7 @@ Timestamped backups and SHA-256 verification precede local changes. Keep backup 
 
 GOGIT uses a dedicated reporting branch; bootstrap and intentional diagnostic failure publication were validated. Diagnostic coverage remains incomplete. No DEV-FLOW or social publication workflow is required.
 
-## **`Historical development record - 2026-12-22`**
+#### **`Historical development record - 2026-12-22`**
 
 - [x] STEP 01 - Environment, repository and GOGIT bootstrap
 - [x] STEP 02 - Apache access configuration
