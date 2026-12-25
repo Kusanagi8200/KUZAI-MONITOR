@@ -1,34 +1,13 @@
 # **`KUZAI-MONITOR`**
 
-<!-- KUZAI-EXTENSA-OPERATIONAL-START -->
-## Operational inference architecture - 2026-12-25
+![KUZAI-MONITOR - Extensa Qwen4 live telemetry](KUZ-MONITOR.png)
 
-The KUZ NETWORK uses Extensa v0.8.2 with Qwen4-35B-A3B
-(NVFP4 MoE), DFlash2 speculative decoding and INT8 KV cache
-as its primary local inference backend.
-
-- Production context capacity: 16,384 tokens.
-- Experimental context qualification: up to 131,072 tokens.
-- Local OpenAI-compatible API: 127.0.0.1:8087.
-- Dedicated systemd service: kuz-tensa.service.
-- Hardware: Intel Core i9-13900H, 32 GB RAM,
-  NVIDIA RTX 5060 Laptop GPU with 8 GB VRAM.
-- Previous llama.cpp inference service: stopped and disabled.
-- No automatic fallback.
-- REST, SSE, tool calling and controlled shutdown qualified.
-
-The 128K experimental context is not enabled in production.
-Historical llama.cpp documentation remains historical evidence.
-
-The monitor consumes native Extensa JSON metrics, including CUDA
-health, expert cache, DFlash2 statistics and radix prefix cache.
-
-Observed processed tokens per second are derived from cumulative
-engine counters and must not be interpreted as isolated decode speed.
-<!-- KUZAI-EXTENSA-OPERATIONAL-END -->
-
-
-[![GITHUB](https://img.shields.io/badge/GITHUB-555555?style=flat-square&logo=github&logoColor=white)](https://github.com/Kusanagi8200/KUZAI-MONITOR)&nbsp;![PROJECT](https://img.shields.io/badge/PROJECT-KUZAI--MONITOR-FFFFFF?style=flat-square)
+![Backend](https://img.shields.io/badge/Backend-Extensa%20v0.8.2-555555?style=flat-square)
+![Model](https://img.shields.io/badge/Model-Qwen4--35B--A3B-555555?style=flat-square)
+![Inference](https://img.shields.io/badge/Inference-NVFP4%20%7C%20DFlash2%20%7C%20INT8-555555?style=flat-square)
+![GPU](https://img.shields.io/badge/GPU-NVIDIA%20RTX%205060%20Laptop-76B900?style=flat-square&logo=nvidia&logoColor=white)
+![Stack](https://img.shields.io/badge/Stack-PHP%20%7C%20Linux-555555?style=flat-square)
+![Telemetry](https://img.shields.io/badge/Telemetry-Local%20%7C%20Live-555555?style=flat-square)
 
 **KUZAI MONITOR - KUZAI CHAT / AGENTS -  LIVE TELEMETRY**
 
@@ -40,27 +19,29 @@ Standalone self-hosted PHP dashboard for local LLM infrastructure. Monitoring is
 
 ## **`Implemented features`**
 
-- Live decode rate sampled from llama.cpp native metrics, with a single-slot token/s estimate, active mean and peak.
+- Observed processed tokens per second from native Extensa cumulative counters.
+- CUDA health, expert cache, DFlash2 and radix prefix cache telemetry.
+- Agent and training telemetry panels.
 - One-hour rolling chart held in browser memory; refresh clears history.
-- Native lifetime prompt and generated token counters, historical throughput, cumulative processing times, active and queued requests.
+- Native engine request and processed-token counters, context and KV cache metrics.
 - NVIDIA GPU utilization, VRAM, temperature, power and graphics clock.
 - Linux CPU, load, RAM, swap, disk, uptime and per-interface network rates.
 - Explicit unavailable and stale states.
 - PHP JSON endpoint and responsive dashboard with approximately one-second polling.
 
-## **`Measurement validation`**
+## **`Measurement`**
 
-Native completion streaming with per-token timings was used in authorized validation tests. A simultaneous comparison of native token progress and decode-counter deltas over 30 samples showed 0.30% mean relative error and 3.24% maximum error. The decode rate is a proxy, not an exact token counter; the single-slot estimate cannot establish the generation phase with certainty and is not validated for concurrent slots. Native cumulative counters may remain unchanged during generation. The dashboard was visually validated during active generation at approximately 30 tok/s.
+Observed throughput is derived from cumulative engine counters, not isolated decode speed. The historical decode/s chart label remains pending correction.
 
 ## **`Architecture and operations`**
 
-PHP, HTML, CSS and JavaScript; local llama.cpp metrics, Linux counters and NVIDIA telemetry. Apache restricts access to the authorized local network and denies direct access to internal repository files. No monitoring-specific changes to KUZAI-CHAT are required. The application is served directly from its local Git checkout. SQLite persistence outside the public root is planned, not implemented.
+PHP, HTML, CSS and JavaScript; native Extensa JSON metrics, Linux counters and NVIDIA telemetry. Apache restricts access to the authorized local network and denies direct access to internal repository files. No monitoring-specific changes to KUZAI-CHAT are required. The application is served directly from its local Git checkout. SQLite persistence outside the public root is planned, not implemented.
 
 Timestamped backups and SHA-256 verification precede local changes. Keep backup umask 077 isolated in a subshell; use umask 022 for web application Git synchronization. Verify PHP syntax, www-data readability and HTTP endpoints. An HTTP 500 caused by index.php mode 600 after a pull was corrected by restoring mode 644.
 
 GOGIT uses a dedicated reporting branch; bootstrap and intentional diagnostic failure publication were validated. Diagnostic coverage remains incomplete. No DEV-FLOW or social publication workflow is required.
 
-## **`Development status - 2026-12-22`**
+## **`Historical development record - 2026-12-22`**
 
 - [x] STEP 01 - Environment, repository and GOGIT bootstrap
 - [x] STEP 02 - Apache access configuration
@@ -76,15 +57,9 @@ GOGIT uses a dedicated reporting branch; bootstrap and intentional diagnostic fa
 
 STEP 09 baseline: commit `28d4a999942232228260abf2d0728c4fd66dc563`. The standalone repository pause checkpoint is recorded above. The later FHC2 agent telemetry integration is qualified in KUZAI-AGENTS; reconciliation of the standalone repository with the deployed agent overlay and any remaining branding/font checks are separate tasks.
 
+Current inference architecture: [technical documentation](INFERENCE-ARCHITECTURE.md).
+
 Related projects: [KUZAI-CHAT](https://github.com/Kusanagi8200/KUZAI-CHAT) and [KUZAI.ORG-VS2](https://github.com/Kusanagi8200/KUZAI.ORG-VS2).
-
----
-
-<picture>
- <source media="(prefers-color-scheme: dark)" srcset="https://github.com/Kusanagi8200/KUZAI-MONITOR/blob/main/KUZAI-MONITOR.png">
- <source media="(prefers-color-scheme: light)" srcset="https://github.com/Kusanagi8200/KUZAI-MONITOR/blob/main/KUZAI-MONITOR.png">
- <img alt="" src="">
-</picture> 
 
 ---
 
