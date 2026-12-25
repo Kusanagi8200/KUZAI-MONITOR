@@ -4655,7 +4655,7 @@ main canvas[id^="training-"]{
 <div class="monitor-group"><h2>LIVE / GENERATION</h2><div id="monitor-panel-0"><section id="live"></section><canvas id="history" width="1000" height="260" style="width:100%;height:260px;background:#192330;margin-top:12px" aria-label="One hour decode rate history"></canvas></div></div>
 <div class="monitor-group"><h2><button type="button" class="monitor-toggle" aria-expanded="false" aria-controls="monitor-panel-1">KUZAI / AGENTS<span aria-hidden="true">+</span></button></h2><div id="monitor-panel-1" hidden><section id="agents"></section></div></div>
 <div class="monitor-group"><h2><button type="button" class="monitor-toggle" aria-expanded="false" aria-controls="monitor-panel-2">KUZAI / TRAINING<span aria-hidden="true">+</span></button></h2><div id="monitor-panel-2" hidden><section id="training"></section><div class="training-chart"><div class="training-chart-title">TRAINING / LOSS</div><div id="training-loss-status" class="training-chart-status"></div><canvas id="training-loss" width="1000" height="220" style="width:100%;height:220px;background:#192330" aria-label="Training loss"></canvas></div><div class="training-chart"><div class="training-chart-title">TRAINING / THROUGHPUT</div><div id="training-rate-status" class="training-chart-status"></div><canvas id="training-rate" width="1000" height="220" style="width:100%;height:220px;background:#192330" aria-label="Training throughput"></canvas></div><div class="training-chart"><div class="training-chart-title">TRAINING / PROGRESS</div><div id="training-progress-status" class="training-chart-status"></div><canvas id="training-progress" width="1000" height="220" style="width:100%;height:220px;background:#192330" aria-label="Training progression"></canvas></div></div></div>
-<div class="monitor-group"><h2><button type="button" class="monitor-toggle" aria-expanded="false" aria-controls="monitor-panel-3">LLM / HISTORICAL COUNTERS & REQUESTS<span aria-hidden="true">+</span></button></h2><div id="monitor-panel-3" hidden><section id="llm"></section></div></div>
+<div class="monitor-group"><h2><button type="button" class="monitor-toggle" aria-expanded="false" aria-controls="monitor-panel-3">EXTENSA / NATIVE METRICS<span aria-hidden="true">+</span></button></h2><div id="monitor-panel-3" hidden><section id="llm"></section></div></div>
 <div class="monitor-group"><h2><button type="button" class="monitor-toggle" aria-expanded="false" aria-controls="monitor-panel-4">GPU / NVIDIA<span aria-hidden="true">+</span></button></h2><div id="monitor-panel-4" hidden><section id="gpu"></section></div></div>
 <div class="monitor-group"><h2><button type="button" class="monitor-toggle" aria-expanded="false" aria-controls="monitor-panel-5">HOST / LINUX<span aria-hidden="true">+</span></button></h2><div id="monitor-panel-5" hidden><section id="host"></section></div></div>
 <div class="monitor-group"><h2><button type="button" class="monitor-toggle" aria-expanded="false" aria-controls="monitor-panel-6">NETWORK / INTERFACES<span aria-hidden="true">+</span></button></h2><div id="monitor-panel-6" hidden><section id="network"></section></div></div>
@@ -4992,35 +4992,66 @@ function renderTraining(t) {
 
 async function refresh(){
  try{
-  const response=await fetch('?metrics=1',{cache:'no-store',signal:AbortSignal.timeout(6000)});
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),6000);
+  let response;
+  try {
+   response=await fetch('?metrics=1',{
+    cache:'no-store',
+    signal:controller.signal
+   });
+  } finally {
+   clearTimeout(timeout);
+  }
   if(!response.ok)throw Error('HTTP '+response.status);
   const d=await response.json(),m=d.llm.metrics,s=d.system,g=d.gpu.devices[0],p=previous;
+  document.getElementById('active-model').textContent=
+   d.llm.model??'MODEL / UNAVAILABLE';
   renderAgents(d.agents);
   renderTraining(d.training);
   const dt=p?d.timestamp-p.timestamp:0;
   const rate=(a,b)=>dt>0&&typeof a==='number'&&typeof b==='number'&&a>=b?(a-b)/dt:null;
-  const active=m.requests_processing, old=p?.llm.metrics;
-  const valid=d.llm.available&&p?.llm.available&&dt>0&&dt<=5;
-  const decode=active===0&&d.llm.available?0:valid&&active>0&&old.requests_processing>0?rate(m.n_decode_total,old.n_decode_total):null;
-  const mono=active===1&&old?.requests_processing===1&&decode!==null&&m.prompt_tokens_total===old.prompt_tokens_total&&m.tokens_predicted_total===old.tokens_predicted_total;
-  if(!valid||active===0||old?.requests_processing!==active||decode===null){sum=0;duration=0;peak=0;}
-  if(decode!==null&&active>0){sum+=decode*dt;duration+=dt;peak=Math.max(peak,decode);}
+
+  const n=d.llm.native_metrics??{};
+  const expert=n.expert_cache??{};
+  const spec=n.speculative??{};
+  const radix=n.radix_prefix_cache??{};
+  const previousNative=p?.llm?.native_metrics??{};
+
+  const sameBackend=
+   p?.llm?.provider===d.llm.provider
+   &&p?.llm?.model===d.llm.model;
+
+  const observedRate=
+   d.llm.available&&sameBackend&&dt>0&&dt<=5
+   ?rate(n.tokens_processed,previousNative.tokens_processed)
+   :null;
+
   render('live',[
-   [mono?'LIVE TOKENS/S (ESTIMATE)':active===0&&d.llm.available?'LIVE TOKENS/S (IDLE)':'LIVE DECODE RATE',unit(decode,mono||active===0?'tok/s':'decode/s',2)],
-   ['Observed active mean',unit(duration>0?sum/duration:active===0?0:null,'decode/s',2)],
-   ['Observed active peak',unit(duration>0?peak:active===0?0:null,'decode/s',2)],
-   ['Measurement status',!d.llm.available?'Unavailable':active===0?'Idle':mono?'Single slot / estimate':'Decode only / unverified phase']
+   ['Backend','Extensa / Qwen4'],
+   ['Observed processed tokens/s',unit(observedRate,'tok/s',2)],
+   ['Measurement status',d.llm.available?'Native cumulative counters':'Unavailable'],
+   ['CUDA health',n.cuda_healthy===true?'Healthy':'Unavailable'],
+   ['DFlash2',spec.enabled===true?'Enabled':'Unavailable']
   ]);
-  liveHistory(d.timestamp,decode);
+
+  liveHistory(d.timestamp,observedRate);
+
   render('llm',[
-   ['Prompt tokens (engine lifetime)',number(m.prompt_tokens_total)],
-   ['Generated tokens (engine lifetime)',number(m.tokens_predicted_total)],
-   ['Historical generation throughput',unit(m.predicted_tokens_seconds,'tok/s',2)],
-   
-   ['Historical prompt throughput',unit(m.prompt_tokens_seconds,'tok/s',2)],
-   ['Active requests',number(m.requests_processing)],['Queued requests',number(m.requests_deferred)],
-   ['Generation time (cumulative)',unit(m.tokens_predicted_seconds_total,'s',2)],
-   ['Prompt time (cumulative)',unit(m.prompt_seconds_total,'s',2)]
+   ['Model',d.llm.model??'Unavailable'],
+   ['Requests (engine lifetime)',number(n.requests_total)],
+   ['Processed tokens (engine lifetime)',number(n.tokens_processed)],
+   ['Context capacity',number(n.max_ctx)],
+   ['Active expert slots',number(n.active_expert_slots)],
+   ['Expert cache hit rate',unit(expert.hit_rate_pct,'%',2)],
+   ['Decode expert cache hit rate',unit(expert.decode_hit_rate_pct,'%',2)],
+   ['Speculative accepted tokens',number(spec.accepted)],
+   ['Speculative drafted tokens',number(spec.drafted)],
+   ['Speculative acceptance',unit(spec.acceptance_pct,'%',2)],
+   ['Tokens per speculative round',number(spec.avg_tokens_per_round,3)],
+   ['Radix cache RAM',unit(radix.unique_ram_mib,'MiB',2)],
+   ['KV spill pages',number(n.kv_spill_pages)],
+   ['Disk cache',radix.disk_enabled===false?'Disabled':radix.disk_enabled===true?'Enabled':'Unavailable']
   ]);
   render('gpu',g?[
    ['Device',g.name],['GPU utilization',unit(g['utilization.gpu'],'%')],
