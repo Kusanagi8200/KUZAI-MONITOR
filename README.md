@@ -1,5 +1,5 @@
 
-**KUZAI MONITOR - KUZAI CHAT / AGENTS -  LIVE TELEMETRY**
+#### **`KUZAI MONITOR - KUZAI CHAT / AGENTS -  LIVE TELEMETRY`**
 
 ![Backend](https://img.shields.io/badge/Backend-Extensa%20v0.8.2-555555?style=flat-square)
 ![Model](https://img.shields.io/badge/Model-Qwen4--35B--A3B-555555?style=flat-square)
