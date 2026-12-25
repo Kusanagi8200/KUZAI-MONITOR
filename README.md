@@ -1,6 +1,5 @@
-# **`KUZAI-MONITOR`**
 
-![KUZAI-MONITOR - Extensa Qwen4 live telemetry](KUZ-MONITOR.png)
+**KUZAI MONITOR - KUZAI CHAT / AGENTS -  LIVE TELEMETRY**
 
 ![Backend](https://img.shields.io/badge/Backend-Extensa%20v0.8.2-555555?style=flat-square)
 ![Model](https://img.shields.io/badge/Model-Qwen4--35B--A3B-555555?style=flat-square)
@@ -9,10 +8,10 @@
 ![Stack](https://img.shields.io/badge/Stack-PHP%20%7C%20Linux-555555?style=flat-square)
 ![Telemetry](https://img.shields.io/badge/Telemetry-Local%20%7C%20Live-555555?style=flat-square)
 
-**KUZAI MONITOR - KUZAI CHAT / AGENTS -  LIVE TELEMETRY**
 
-**BUILD LOCAL. KEEP CONTROL. OWN THE STACK.**
+![KUZAI-MONITOR - Extensa Qwen4 live telemetry](KUZ-MONITOR2.png)
 
+---
 ## **`Objective`**
 
 Standalone self-hosted PHP dashboard for local LLM infrastructure. Monitoring is independent of KUZAI-CHAT and does not issue additional inference requests during normal operation.
@@ -71,4 +70,5 @@ The separately versioned KUZAI-AGENTS PHP overlay, SQLite telemetry and named-to
 
 KUZAI-TRAIN STEP 05K installation on FHC2 is closed with reservations. Read-only exporter, agent tool transport and PHP integration are qualified; historical display is not proof of live training. Dynamic graphs and exact LLM answer conformity remain unqualified. Next-run binding is mandatory. This deployment evidence does not establish standalone repository reconciliation. See [KUZAI-TRAIN](https://github.com/Kusanagi8200/KUZAI-TRAIN#readme).
 
+---
 ##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**
