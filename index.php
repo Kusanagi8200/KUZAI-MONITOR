@@ -4652,7 +4652,7 @@ main canvas[id^="training-"]{
 <div class="site-header__right-spacer"></div>
 </header>
 <div id="status-bar"><span id="active-model">MODEL / CONNECTING</span><span id="status" role="status">CONNECTING</span></div>
-<div class="monitor-group"><h2>LIVE / GENERATION</h2><div id="monitor-panel-0"><section id="live"></section><canvas id="history" width="1000" height="260" style="width:100%;height:260px;background:#192330;margin-top:12px" aria-label="One hour decode rate history"></canvas></div></div>
+<div class="monitor-group"><h2>LIVE / GENERATION</h2><div id="monitor-panel-0"><section id="live"></section><canvas id="history" width="1000" height="260" style="width:100%;height:260px;background:#192330;margin-top:12px" aria-label="One hour observed processed token rate history"></canvas></div></div>
 <div class="monitor-group"><h2><button type="button" class="monitor-toggle" aria-expanded="false" aria-controls="monitor-panel-1">KUZAI / AGENTS<span aria-hidden="true">+</span></button></h2><div id="monitor-panel-1" hidden><section id="agents"></section></div></div>
 <div class="monitor-group"><h2><button type="button" class="monitor-toggle" aria-expanded="false" aria-controls="monitor-panel-2">KUZAI / TRAINING<span aria-hidden="true">+</span></button></h2><div id="monitor-panel-2" hidden><section id="training"></section><div class="training-chart"><div class="training-chart-title">TRAINING / LOSS</div><div id="training-loss-status" class="training-chart-status"></div><canvas id="training-loss" width="1000" height="220" style="width:100%;height:220px;background:#192330" aria-label="Training loss"></canvas></div><div class="training-chart"><div class="training-chart-title">TRAINING / THROUGHPUT</div><div id="training-rate-status" class="training-chart-status"></div><canvas id="training-rate" width="1000" height="220" style="width:100%;height:220px;background:#192330" aria-label="Training throughput"></canvas></div><div class="training-chart"><div class="training-chart-title">TRAINING / PROGRESS</div><div id="training-progress-status" class="training-chart-status"></div><canvas id="training-progress" width="1000" height="220" style="width:100%;height:220px;background:#192330" aria-label="Training progression"></canvas></div></div></div>
 <div class="monitor-group"><h2><button type="button" class="monitor-toggle" aria-expanded="false" aria-controls="monitor-panel-3">EXTENSA / NATIVE METRICS<span aria-hidden="true">+</span></button></h2><div id="monitor-panel-3" hidden><section id="llm"></section></div></div>
@@ -4676,7 +4676,7 @@ function liveHistory(t,v){
  ctx.font="13px system-ui";ctx.fillStyle="#ffffff";ctx.strokeStyle="#333333";ctx.lineWidth=1;
  for(let i=0;i<=4;i++){const y=bottom-(bottom-top)*i/4;ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(right,y);ctx.stroke();ctx.fillText((max*i/4).toFixed(0),12,y+4);}
  for(let i=0;i<=6;i++){const x=left+(right-left)*i/6;ctx.beginPath();ctx.moveTo(x,top);ctx.lineTo(x,bottom);ctx.stroke();ctx.fillText(i===6?"now":"-"+(60-i*10)+"m",x-15,h-10);}
- ctx.fillText("decode/s",12,16);
+ ctx.fillText("processed tok/s",12,16);
  ctx.strokeStyle="#00e5ff";ctx.lineWidth=2;ctx.beginPath();let started=false;
  for(const [x,y] of history){if(y===null){started=false;continue;}const px=left+(right-left)*(x-t+3600)/3600,py=bottom-(bottom-top)*y/max;if(started)ctx.lineTo(px,py);else ctx.moveTo(px,py);started=true;}ctx.stroke();
 }
@@ -5075,7 +5075,7 @@ async function refresh(){
   previous=d;
   document.getElementById('active-model').textContent=d.llm.model??'MODEL / UNAVAILABLE';
   document.getElementById('status').textContent=(d.llm.available&&d.gpu.available?'ONLINE':'DEGRADED')+' / '+new Date().toLocaleTimeString('fr-FR',{hour12:false});
- }catch(e){previous=null;sum=0;duration=0;peak=0;render('live',[['LIVE DECODE RATE','N/A'],['Measurement status','Stale']]);liveHistory(Date.now()/1000,null);document.getElementById('status').textContent='STALE / '+e.message;}
+ }catch(e){previous=null;sum=0;duration=0;peak=0;render('live',[['Observed processed tokens/s','N/A'],['Measurement status','Stale']]);liveHistory(Date.now()/1000,null);document.getElementById('status').textContent='STALE / '+e.message;}
  finally{setTimeout(refresh,1000);}
 }
 
