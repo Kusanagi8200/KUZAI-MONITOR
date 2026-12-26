@@ -18,6 +18,15 @@ Standalone self-hosted PHP dashboard for local LLM infrastructure. Monitoring is
 
 ---
 
+#### **`TABLE OF CONTENTS`**
+
+Select a section to expand or collapse its contents. All sections are closed by default.
+
+<details>
+<summary><strong><code>IMPLEMENTED FEATURES</code></strong></summary>
+
+---
+
 #### **`IMPLEMENTED FEATURES`**
 
 - Observed processed tokens per second from native Extensa cumulative counters.
@@ -31,12 +40,22 @@ Standalone self-hosted PHP dashboard for local LLM infrastructure. Monitoring is
 - PHP JSON endpoint and responsive dashboard with approximately one-second polling.
 
 
+</details>
+
+<details>
+<summary><strong><code>MEASUREMENT</code></strong></summary>
+
 ---
 
 #### **`MEASUREMENT`**
 
 Observed throughput is derived from cumulative engine counters, not isolated decode speed. The historical decode/s chart label remains pending correction.
 
+
+</details>
+
+<details>
+<summary><strong><code>ARCHITECTURE AND OPERATIONS</code></strong></summary>
 
 ---
 
@@ -48,6 +67,11 @@ Timestamped backups and SHA-256 verification precede local changes. Keep backup 
 
 GOGIT uses a dedicated reporting branch; bootstrap and intentional diagnostic failure publication were validated. Diagnostic coverage remains incomplete. No DEV-FLOW or social publication workflow is required.
 
+
+</details>
+
+<details>
+<summary><strong><code>HISTORICAL DEVELOPMENT RECORD - 2026-12-22</code></strong></summary>
 
 ---
 
@@ -71,6 +95,11 @@ Current inference architecture: [technical documentation](INFERENCE-ARCHITECTURE
 
 Related projects: [KUZAI-CHAT](https://github.com/Kusanagi8200/KUZAI-CHAT) and [KUZAI.ORG-VS2](https://github.com/Kusanagi8200/KUZAI.ORG-VS2).
 
+</details>
+
+<details>
+<summary><strong><code>AGENT TELEMETRY - VERIFIED INTEGRATION SCOPE</code></strong></summary>
+
 ---
 
 #### **`AGENT TELEMETRY - VERIFIED INTEGRATION SCOPE`**
@@ -78,11 +107,18 @@ Related projects: [KUZAI-CHAT](https://github.com/Kusanagi8200/KUZAI-CHAT) and [
 The separately versioned KUZAI-AGENTS PHP overlay, SQLite telemetry and named-tool exporter were validated on FHC2 in [STEP 10E](https://github.com/Kusanagi8200/KUZAI-AGENTS/blob/main/reports/assistant-results/history/KUZAI-AGENTS-10E-CROSS-PROFILE-RUNTIME-001.json); STEP 12 technical gate integration passed ([GOGIT](https://github.com/Kusanagi8200/KUZAI-AGENTS/blob/main/reports/assistant-results/history/KUZAI-AGENTS-12-03E-INTEGRATION-001.json)). That evidence does not establish that the standalone KUZAI-MONITOR main checkout contains the deployed overlay, nor that graphical deployment, standalone persistent history or full automated publication are qualified. No new runtime or repository reconciliation performed. [Network procedure](MAJ-THEKUZNETWORK.md).
 
 
+</details>
+
+<details>
+<summary><strong><code>TRAINING TELEMETRY - 2026-12-23</code></strong></summary>
+
 ---
 
 #### **`TRAINING TELEMETRY - 2026-12-23`**
 
 KUZAI-TRAIN STEP 05K installation on FHC2 is closed with reservations. Read-only exporter, agent tool transport and PHP integration are qualified; historical display is not proof of live training. Dynamic graphs and exact LLM answer conformity remain unqualified. Next-run binding is mandatory. This deployment evidence does not establish standalone repository reconciliation. See [KUZAI-TRAIN](https://github.com/Kusanagi8200/KUZAI-TRAIN#readme).
+
+</details>
 
 ---
 ##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**
